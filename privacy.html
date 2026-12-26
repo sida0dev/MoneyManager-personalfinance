@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoneyManager – Privacy Policy</title>
+<meta name="description" content="How MoneyManager handles your data: it stays on your phone, encrypted.">
+<link rel="canonical" href="https://sida0dev.github.io/MoneyManager-personalfinance/privacy.html">
+<meta property="og:title" content="MoneyManager – Privacy Policy">
+<meta property="og:description" content="How MoneyManager handles your data: it stays on your phone, encrypted.">
+<meta property="og:url" content="https://sida0dev.github.io/MoneyManager-personalfinance/privacy.html">
+<meta property="og:image" content="https://sida0dev.github.io/MoneyManager-personalfinance/img/share.png">
+<link rel="icon" href="img/icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="top"><div class="wrap">
+  <a class="brand" href="index.html"><svg viewBox="0 0 72 72" aria-hidden="true"><rect width="72" height="72" rx="18" fill="#fff"/><circle cx="36" cy="36" r="24" fill="#5b9dff"/><circle cx="36" cy="36" r="11" fill="#fff"/></svg>MoneyManager</a>
+  <nav aria-label="Main">
+    <a href="index.html">Info</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="privacy.html" aria-current="page">Privacy</a>
+    <a href="terms.html">Terms</a>
+  </nav>
+</div></header>
+<main class="wrap text">
+<h1>MoneyManager – Privacy Policy</h1>
+<p class="meta">Last updated: 24 December 2026 · App: MoneyManager (com.sida.moneymanager)</p>
+<div class="short">
+<h2>In short</h2>
+<p>MoneyManager is an offline expense tracker. Your data stays on your phone, in an encrypted file in a folder you choose. If you allow it, an encrypted copy also goes into your phone's Android backup, which only you can unlock. If you turn on "Show in my calendar", your planned events are also written, not encrypted, in a calendar on your phone. The developer does not collect, receive, store, sell or share any of your data. There are no accounts, no ads, no analytics and no tracking.</p>
+</div>
+<h2>Where your data is kept</h2>
+<p>Everything you enter (accounts, transactions, budgets, goals, investments, settings) is saved in one vault file, encrypted with a key derived from your password (Argon2id, AES-256-GCM, and an encrypted database inside). The file is written only to the folder you pick on your phone. Without your password nobody, including the developer, can read it. If you copy the vault file somewhere yourself (for example a cloud folder), that copy stays encrypted.</p>
+<h2>Android backup (optional)</h2>
+<p>If "Let Android back up your vault" is on (it is on by default when you create a vault, and you can turn it off then or later in Vault &amp; security), the app keeps its encrypted working copy of the vault in its private storage on the phone. Android includes that copy in your phone's backup to your Google account and in transfers to a new phone. The copy is encrypted with your vault key, so neither Google nor the developer can read it. The app allows the cloud backup only when Android encrypts it with your screen lock. The developer never receives it.</p>
+<p>Nothing else of the app is backed up: not the keys kept on the phone for fingerprint unlock or two-step login, not the settings, not the widget pictures.</p>
+<p>Turning the switch off, forgetting the vault in Switch vault, or deleting the vault removes the copy from the phone, and from the backup at Android's next backup. Google's terms apply to the Android backup itself.</p>
+<h2>Home-screen widgets (optional)</h2>
+<p>The Budget, goal or debt widget shows the cards you choose on your home screen, even while the vault is locked. For this, the app keeps a picture of those cards in its private storage, not encrypted. It asks before the widget is added, and removing the widget deletes the picture. The other widgets show no amounts.</p>
+<h2>Phone calendar (optional)</h2>
+<p>"Show in my calendar" is off by default. If you turn it on, the app adds its own MoneyManager calendar to your phone and writes there what is planned in the next 12 months: recurring payments, income and transfers, goals that end and last payments of debts. You choose which of these to show. Only names and dates are written, unless you also choose to show amounts. The calendar's name includes your vault's name, if you gave it one.</p>
+<p>This calendar is outside your encrypted vault, and other apps that you allow to read your calendar can see it. It is stored only on the phone: it is not linked to your Google account or any other account, and the developer never receives it. The app does not read or change your other calendars.</p>
+<p>The app keeps the calendar up to date, and past events stay in it. Turning the function off, deleting the vault in the app or forgetting it in Switch vault deletes its calendar. Turn the function off before you uninstall the app, otherwise the calendar stays on the phone.</p>
+<h2>Use on a computer (optional)</h2>
+<p>"Use on a computer" lets a browser on your computer show and change your vault. It works only after you start it, type a code on the computer and allow that computer on the phone. While it is connected, your data goes directly from the phone to that browser, over the phone's hotspot or a USB cable, on an encrypted connection (HTTPS). It does not pass through the Internet or any server of the developer.</p>
+<p>The app saves nothing in the browser: your changes are saved on the phone, in your encrypted vault. The connection ends when you disconnect, or after 15 minutes without use.</p>
+<h2>Internet use</h2>
+<p>The app works completely offline. It connects to the Internet only if you turn on Internet functions, in Settings or while creating a vault, and then only for:</p>
+<ul>
+<li>Currency exchange rates from the European Central Bank (data-api.ecb.europa.eu). The request is the same for every user and contains nothing from your vault.</li>
+<li>Receipt reading languages, downloaded only when you tap to add or update a language, from the public Tesseract repository on GitHub (api.github.com, raw.githubusercontent.com). Nothing from your phone or vault is sent.</li>
+<li>App languages, downloaded only when you tap to load the list of languages, or to add or update one, from Mozilla's servers (firefox.settings.services.mozilla.com, firefox-settings-attachments.cdn.mozilla.net). The translation is made on your phone. Nothing from your phone or vault is sent.</li>
+</ul>
+<p>Tutorial videos: in Tips, "Watch the video" opens YouTube in your browser or the YouTube app, only when you tap it. YouTube's own privacy policy applies there.</p>
+<p>As with any connection, these servers can see your IP address. Their own privacy policies apply to that.</p>
+<h2>Permissions</h2>
+<ul>
+<li>Notification access (optional, off by default): if you turn on payment detection, the app reads notifications only from the apps you choose, to find the amount, date and shop of a payment. This is done on the phone; only these details are kept, inside your encrypted vault, until you add or discard the payment. Notification text is never sent anywhere.</li>
+<li>Camera and photos (only when you scan a receipt): the photo is read on the phone and never sent. The temporary copy is deleted after reading.</li>
+<li>Microphone (only when you use Speak to track): what you say is turned into text by the phone. It is used only to fill in the transaction, and nothing is kept.</li>
+<li>Calendar (optional, off by default): used only for "Show in my calendar", to create, update and delete the app's own calendar. Android's permission covers all calendars, but the app does not read or change the others.</li>
+<li>Fingerprint / face (optional): used through Android's secure hardware to unlock the vault. The app never sees your biometric data.</li>
+<li>Notifications and start at boot: used for the reminders you set, and for the notification shown while "Use on a computer" is on.</li>
+<li>Internet: used as described above when Internet functions are on, and for the direct connection of "Use on a computer".</li>
+</ul>
+<h2>Data shared with third parties</h2>
+<p>None. The app contains no advertising, analytics, crash-reporting or tracking libraries. The Android backup goes to your own Google account, encrypted, and only if you allow it. If you turn on "Show in my calendar", the apps you allow to read your phone's calendar can see the events MoneyManager writes there.</p>
+<h2>Your control</h2>
+<p>You can export your transactions to CSV or spreadsheet files, turn Android backup off, turn "Show in my calendar" off (this deletes its calendar), delete the vault from the app, or simply delete the vault file and uninstall the app. Because the developer holds no copy of your data, there is nothing to request from or delete at the developer's side.</p>
+<h2>Children</h2>
+<p>The app is not directed at children under 13.</p>
+<h2>Age signals</h2>
+<p>Where a law requires it (today Texas, California and Alabama in the US, and Brazil), the app asks Google Play for the user's age range. The answer is not stored, sent or used: the app works the same at every age.</p>
+<h2>Changes</h2>
+<p>If this policy changes, the new version will be published at this address with a new date.</p>
+<h2>Contact</h2>
+<p>Questions about this policy: <a href="mailto:sida_dev@tutanota.com">sida_dev@tutanota.com</a></p>
+</main>
+<footer><div class="wrap">
+  <span>MoneyManager, made in Italy</span>
+  <a href="mailto:sida_dev@tutanota.com">sida_dev@tutanota.com</a>
+  <a href="https://www.youtube.com/@MoneyManager-sida">YouTube</a>
+  <a href="privacy.html">Privacy</a>
+  <a href="terms.html">Terms</a>
+</div></footer>
+</body>
+</html>
