@@ -1,26 +1,27 @@
 /* MoneyManager website. One stylesheet for every page. No external files. */
 :root{color-scheme:light dark;--bg:light-dark(#fff,#0e1318);--ink:light-dark(#14202e,#eef3f9);--soft:light-dark(#50607a,#a9b7c9);
---blue:light-dark(#2a5cc8,#8bb8ff);--field:light-dark(#2f6be0,#1b479f);--tint:light-dark(#e6efff,#16243a);--line:light-dark(#cfdcf2,#2a3a52)}
+--blue:light-dark(#2a5cc8,#8bb8ff);--field:#5b9dff;--on:#0b1626;--tint:light-dark(#e6efff,#16243a);--line:light-dark(#cfdcf2,#2a3a52)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:20px}
 body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
 a{color:var(--blue)}
+.top :focus-visible,.hero :focus-visible{outline-color:var(--on)!important}
 :focus-visible{outline:3px solid #5b9dff;outline-offset:3px}
 .wrap{max-width:1160px;margin:0 auto;padding:0 22px}
 h1,h2,h3{line-height:1.12;text-wrap:balance;letter-spacing:-.02em}
 h2{font-size:clamp(28px,4vw,40px);margin:0 0 16px}
 /* Header and footer */
-.top{background:var(--field);color:#fff}
+.top{background:var(--field);color:var(--on)}
 .top .wrap{display:flex;flex-wrap:wrap;align-items:center;gap:4px 26px;padding-block:14px}
-.brand{display:flex;align-items:center;gap:11px;color:#fff;font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}
+.brand{display:flex;align-items:center;gap:11px;color:var(--on);font-weight:700;font-size:20px;text-decoration:none;margin-right:auto}
 .brand svg{width:34px;height:34px}
 nav{display:flex;flex-wrap:wrap;gap:0 22px}
-nav a{color:#fff;text-decoration:none;padding:10px 0;font-size:16px;border-bottom:2px solid transparent}
-nav a:hover,nav a[aria-current]{border-color:#fff}
+nav a{color:var(--on);text-decoration:none;padding:10px 0;font-size:16px;border-bottom:2px solid transparent}
+nav a:hover,nav a[aria-current]{border-color:var(--on)}
 footer{margin-top:72px;border-top:1px solid var(--line);color:var(--soft);font-size:15px;padding:30px 0 44px}
 footer .wrap{display:flex;flex-wrap:wrap;gap:8px 24px}
 footer span{margin-right:auto}
-.btn{display:inline-block;background:var(--field);color:#fff;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:999px}
+.btn{display:inline-block;font-weight:700;text-decoration:none;padding:13px 26px;border-radius:999px}
 /* Text pages */
 .text{max-width:760px;padding-block:52px 0}
 .text h1{font-size:clamp(32px,5vw,46px);margin:0 0 10px}
@@ -33,13 +34,13 @@ footer span{margin-right:auto}
 .short{background:var(--tint);border-radius:16px;padding:22px 26px 10px;margin-top:28px}
 .short h2{margin-top:0}
 /* Home: hero */
-.hero{background:var(--field);color:#fff;overflow:hidden}
+.hero{background:var(--field);color:var(--on);overflow:hidden}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
 .hero h1{font-size:clamp(38px,5.4vw,64px);margin:0 0 18px;line-height:1.04}
 .hero p{font-size:19px;margin:0 0 28px;max-width:32em}
-.hero .btn{background:#fff;color:#2a5cc8}
+.hero .btn{background:#fff;color:var(--on)}
 .hero small{display:block;margin-top:14px;font-size:15px}
-.hero small a{color:#fff}
+.hero small a{color:var(--on)}
 .copy{padding:56px 0 64px}
 .phones{display:flex;justify-content:center;gap:22px;height:560px}
 .phones img{width:46%;max-width:262px;height:auto;align-self:flex-start;border-radius:26px;border:6px solid #0b1016;margin-top:46px}
