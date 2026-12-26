@@ -59,7 +59,6 @@ section.wrap{padding-block:76px 0}
 .videos figure{margin:0}
 .videos video{display:block;width:100%;aspect-ratio:9/16;background:#0b1016;border-radius:16px}
 .videos figcaption{font-weight:600;font-size:16px;line-height:1.35;margin-top:10px}
-.videos figcaption a{display:block;font-weight:400;font-size:14px;margin-top:3px;padding:4px 0}
 @media(max-width:860px){
 .hero .wrap,.features{grid-template-columns:minmax(0,1fr);gap:0}
 .copy{padding:44px 0 0}.phones{height:420px}
