@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://sida0dev.github.io/MoneyManager-personalfinance/">
 <meta property="og:image" content="https://sida0dev.github.io/MoneyManager-personalfinance/img/share.png">
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=2">
+<link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -39,28 +39,68 @@
 
 <section class="wrap">
   <p class="lead">MoneyManager is a complete expense tracker that keeps your finances private. Everything stays on your phone, in one encrypted file in a folder you choose. It works fully offline; the Internet is used only if you turn it on, and never for your data.</p>
-  <div class="features">
-    <dl>
-      <dt>Private by design</dt>
-      <dd>Encrypted vault (Argon2id + AES-256), fingerprint unlock, recovery phrase and two-step verification.</dd>
-      <dt>Track everything</dt>
-      <dd>Expenses, income, transfers, accounts in any currency, credit cards, recurring payments and debts.</dd>
-      <dt>Plan ahead</dt>
-      <dd>Budgets, savings goals, a month-end forecast, net worth chart and a yearly review.</dd>
-      <dt>Investments</dt>
-      <dd>Investment accounts with stocks, purchases, automatic buys and gain or loss.</dd>
-      <dt>Save time</dt>
-      <dd>Scan receipts on the phone, detect payments from notifications, import and export CSV.</dd>
-    </dl>
-    <div class="shots">
+  <div class="cards">
+    <article class="wide">
+      <div><h3>Track everything</h3>
+      <p>Expenses, income, transfers, accounts in any currency, credit cards, recurring payments and debts.</p></div>
+      <img src="img/accounts.webp" width="720" height="1055" loading="lazy" alt="The Accounts page, with the total and the balance of each account">
+    </article>
+    <article class="blue">
+      <div><h3>Private by design</h3>
+      <p>Encrypted vault (Argon2id + AES-256), fingerprint unlock, recovery phrase and two-step verification.</p></div>
+      <svg viewBox="20 0 120 120" aria-hidden="true"><path pathLength="1" d="M36 56V38a24 24 0 0 1 48 0v18" fill="none" stroke="currentColor" stroke-width="11"/><rect x="20" y="54" width="80" height="62" rx="17" fill="currentColor"/><circle cx="60" cy="85" r="9" fill="#5b9dff"/></svg>
+    </article>
+    <article>
+      <div><h3>Investments</h3>
+      <p>Investment accounts with stocks, purchases, automatic buys and gain or loss.</p></div>
+      <svg viewBox="4 0 120 120" aria-hidden="true"><path pathLength="1" d="M10 98 44 62l22 20 42-50M78 30h32v32" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </article>
+    <article class="wide browser">
+      <div><h3>Use on a computer</h3>
+      <p>Open your vault in the computer's browser, straight from your phone. No server in between.</p></div>
+      <img src="img/computer.webp" width="1000" height="953" loading="lazy" alt="The Transactions page in a browser on a computer">
+    </article>
+    <article class="wide">
+      <div><h3>Plan ahead</h3>
+      <p>Budgets, savings goals, a month-end forecast, net worth chart and a yearly review.</p></div>
       <img src="img/budgets.webp" width="720" height="1495" loading="lazy" alt="The Budgets page, with two budgets and their forecast">
+    </article>
+    <article>
+      <div><h3>Save time</h3>
+      <p>Scan receipts on the phone, detect payments from notifications, import and export CSV.</p></div>
+      <svg viewBox="10 0 120 120" aria-hidden="true"><path pathLength="1" d="M16 38V16h22M82 16h22v22M104 82v22H82M38 104H16V82M42 46h36M42 74h36" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </article>
+    <article>
+      <div><h3>Work expenses</h3>
+      <p>Mark what you paid for work and see what is still to be refunded.</p></div>
+      <svg viewBox="8 0 120 120" aria-hidden="true"><path pathLength="1" d="M26 38h68a12 12 0 0 1 12 12v46a12 12 0 0 1-12 12H26a12 12 0 0 1-12-12V50a12 12 0 0 1 12-12ZM42 36V24a8 8 0 0 1 8-8h20a8 8 0 0 1 8 8v12M16 70h88" fill="none" stroke="currentColor" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </article>
+    <article class="wide">
+      <div><h3>Speak to track</h3>
+      <p>Say what you spent and the form fills itself in. Nothing you say is kept.</p></div>
       <img src="img/add-expense.webp" width="720" height="1495" loading="lazy" alt="The Add expense form, with Speak and Scan buttons">
-    </div>
+    </article>
+    <article class="wide">
+      <div><h3>Trips</h3>
+      <p>Keep a trip's expenses together, with the total and the cost per day.</p></div>
+      <img src="img/trips.webp" width="720" height="1495" loading="lazy" alt="A trip to Madrid, with its total, cost per day and expenses">
+    </article>
+    <article class="wide">
+      <div><h3>F.I.R.E.</h3>
+      <p>See when you could stop working, and how long your money would last.</p></div>
+      <img src="img/fire.webp" width="720" height="1495" loading="lazy" alt="The F.I.R.E. page, with the result and the capital by age">
+    </article>
   </div>
 </section>
 
 <section class="wrap" id="videos">
-  <h2>See how it works</h2>
+  <div class="row">
+    <h2>See how it works</h2>
+    <div class="arrows" hidden>
+      <button type="button" aria-label="Previous videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 4 7 12l8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+      <button type="button" aria-label="Next videos"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 4 8 8-8 8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+    </div>
+  </div>
   <div class="videos">
   <figure>
     <video controls playsinline preload="none" poster="img/video-register-a-transaction.jpg" src="video/register-a-transaction.mp4" aria-label="How to register a transaction"></video>
@@ -96,5 +136,55 @@
   <a href="terms.html">Terms</a>
   <small>Google Play and the Google Play logo are trademarks of Google LLC.</small>
 </div></footer>
+<script>
+// Without this script everything is still there: the cards, and the videos with the browser's own controls.
+const cards = document.querySelector('.cards'), row = document.querySelector('.videos');
+
+// Cards and videos come in while scrolling
+if ('IntersectionObserver' in window && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  const show = (el, i) => { el.style.setProperty('--d', i * 110 + 'ms'); el.classList.add('in'); };
+  const seen = new IntersectionObserver(entries => {
+    entries.filter(e => e.isIntersecting).forEach((e, i) => {
+      e.target === row ? [...row.children].forEach(show) : show(e.target, i);
+      seen.unobserve(e.target);
+    });
+  }, { threshold: .15 });
+  [cards, row].forEach(el => el.classList.add('anim'));
+  [...cards.children, row].forEach(el => seen.observe(el));
+}
+
+// Videos: one big play button, one video at a time
+const videos = [...row.querySelectorAll('video')];
+videos.forEach(video => {
+  const play = document.createElement('button');
+  play.type = 'button';
+  play.className = 'play';
+  play.setAttribute('aria-label', 'Play: ' + video.getAttribute('aria-label'));
+  play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19a1 1 0 0 0 1.5.9l15-9.5a1 1 0 0 0 0-1.8l-15-9.5A1 1 0 0 0 6 2.5Z" fill="currentColor"/></svg>';
+  video.controls = false;
+  const film = document.createElement('div');
+  film.className = 'film';
+  video.replaceWith(film);
+  film.append(video, play);
+  play.onclick = () => { play.hidden = true; video.controls = true; video.focus(); video.play(); };
+  video.onplay = () => videos.forEach(v => v !== video && v.pause());
+  video.onended = () => { video.controls = false; play.hidden = false; video.load(); };
+});
+
+// Arrows
+const arrows = document.querySelector('.arrows'), [back, next] = arrows.children;
+const update = () => {
+  const end = row.scrollWidth - row.clientWidth;
+  arrows.hidden = end < 2;
+  back.disabled = row.scrollLeft < 2;
+  next.disabled = row.scrollLeft > end - 2;
+};
+const move = by => row.scrollBy({ left: by * row.clientWidth * .6 });
+back.onclick = () => move(-1);
+next.onclick = () => move(1);
+row.onscroll = update;
+addEventListener('resize', update);
+update();
+</script>
 </body>
 </html>
