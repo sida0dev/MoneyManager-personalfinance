@@ -231,12 +231,47 @@ const update = () => {
   back.disabled = row.scrollLeft < 2;
   next.disabled = row.scrollLeft > end - 2;
 };
-const move = by => row.scrollBy({ left: by * row.clientWidth * .6 });
+const move = by => { rest(); row.scrollBy({ left: by * row.clientWidth * .6 }); };
 back.onclick = () => move(-1);
 next.onclick = () => move(1);
 row.onscroll = update;
 addEventListener('resize', update);
 update();
+
+// Wheel and trackpad: scrolling down over the videos goes to the next ones. Not when the page was
+// already scrolling and only passes over them, and at either end the page scrolls again.
+let wheelAt = -999, mine = false, forward = true, place = 0, goal = 0, frame = 0, pause = 0;
+function rest() { cancelAnimationFrame(frame); clearTimeout(pause); frame = pause = 0; row.style.scrollSnapType = row.style.scrollBehavior = ''; }
+function glide() {
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  place = calm || Math.abs(goal - place) < .5 ? goal : place + (goal - place) * .18;
+  row.scrollLeft = place;
+  frame = place === goal ? 0 : requestAnimationFrame(glide);
+  if (!frame && !pause) rest();
+}
+row.addEventListener('wheel', e => {
+  const end = row.scrollWidth - row.clientWidth, box = row.getBoundingClientRect(), middle = (box.top + box.bottom) / 2;
+  const sideways = Math.abs(e.deltaX) > Math.abs(e.deltaY);
+  if (e.timeStamp - wheelAt > 200) mine = !sideways && middle > 0 && middle < innerHeight
+    && (e.deltaY > 0 ? row.scrollLeft < end - 2 : row.scrollLeft > 2);
+  if (sideways) { if (frame || pause) rest(); return; }
+  if (!mine || e.ctrlKey || !e.deltaY) return;
+  e.preventDefault();
+  if (!frame && !pause) place = goal = row.scrollLeft;
+  row.style.scrollSnapType = 'none'; row.style.scrollBehavior = 'auto';
+  forward = e.deltaY > 0;
+  goal = Math.min(end, Math.max(0, goal + e.deltaY * [1, 40, innerHeight][e.deltaMode]));
+  clearTimeout(pause);
+  // Once the wheel stops, go on to the edge of a video.
+  pause = setTimeout(() => {
+    const one = row.children[1].offsetLeft - row.children[0].offsetLeft, n = goal / one;
+    goal = Math.min(end, one * (forward ? Math.ceil(n - .05) : Math.floor(n + .05)));
+    pause = 0;
+    if (!frame) glide();
+  }, 130);
+  if (!frame) glide();
+}, { passive: false });
+addEventListener('wheel', e => { wheelAt = e.timeStamp; }, { passive: true });
 </script>
 </body>
 </html>
