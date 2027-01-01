@@ -11,7 +11,7 @@
 <meta property="og:url" content="https://sida0dev.github.io/MoneyManager-personalfinance/">
 <meta property="og:image" content="https://sida0dev.github.io/MoneyManager-personalfinance/img/share.png">
 <link rel="icon" href="img/icon-192.png">
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <header class="top"><div class="wrap">
@@ -212,15 +212,23 @@ videos.forEach(video => {
   play.type = 'button';
   play.className = 'play';
   play.setAttribute('aria-label', 'Play: ' + video.getAttribute('aria-label'));
-  play.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19a1 1 0 0 0 1.5.9l15-9.5a1 1 0 0 0 0-1.8l-15-9.5A1 1 0 0 0 6 2.5Z" fill="currentColor"/></svg>';
+  // The title, over the play button: gone while it plays
+  const caption = video.parentNode.querySelector('figcaption');
+  caption.hidden = true;
+  play.innerHTML = '<span>' + caption.innerHTML + '</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2.5v19a1 1 0 0 0 1.5.9l15-9.5a1 1 0 0 0 0-1.8l-15-9.5A1 1 0 0 0 6 2.5Z" fill="currentColor"/></svg>';
   video.controls = false;
   const film = document.createElement('div');
   film.className = 'film';
   video.replaceWith(film);
   film.append(video, play);
   play.onclick = () => { play.hidden = true; video.controls = true; video.focus(); video.play(); };
-  video.onplay = () => videos.forEach(v => v !== video && v.pause());
-  video.onended = () => { video.controls = false; play.hidden = false; video.load(); };
+  video.onplay = () => {
+    videos.forEach(v => { v.closest('figure').classList.toggle('playing', v === video); if (v !== video) v.pause(); });
+    // All of it in sight: in the middle on a phone
+    const phone = matchMedia('(max-width: 600px)').matches;
+    video.closest('figure').scrollIntoView({ inline: phone ? 'center' : 'nearest', block: phone ? 'center' : 'nearest' });
+  };
+  video.onended = () => { video.closest('figure').classList.remove('playing'); video.controls = false; play.hidden = false; video.load(); };
 });
 
 // Arrows
